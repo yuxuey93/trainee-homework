@@ -25,6 +25,8 @@ curl -v https://example.com
 Chrome 打开 https://example.com ，F12 打开开发者工具 → Network（网络）→ 刷新页面 → 点选 `example.com` 请求，Headers 里可以看到 Request URL、Request Method GET、Status Code 200 OK 和 Response headers，截图见 `2-network.png`。
 
 ### 3. SQL 之母练习
-在 https://sqlmother.yupi.icu/ 跟着教程练习 SQL：基础语法的查询、条件、排序、函数、分组聚合，进阶做到关联查询（cross join / inner join / outer join）。`3-sqlmother.png` 是做到 outer join 这一关时的练习截图（SQL 语句与执行结果）。
+在 https://sqlmother.yupi.icu/ 跟着教程练习 SQL：基础语法的查询、条件、排序、函数、分组聚合，进阶做到关联查询（cross join / inner join / outer join）。`3-sqlmother-1.png` 是做到 outer join 这一关时的练习截图（SQL 语句与执行结果）。
+
+另外附上两张手写的 SQL 语法笔记照片（`3-sqlmother-2.png`、`3-sqlmother-3.png`），记了查询、条件、`IS NULL`、通配符 `%`/`_`、`AND`/`OR`/`NOT`、`DISTINCT`、`ORDER BY` 和 `LIMIT` 这些基础语法。
 
 遇到的问题：记过几次 `no such column` 和 `near "when": syntax error`，原因是列名取错表、`where` 误写成 `when`、多写逗号；`join` 的列名要按两张表各自的字段名配对（如 `student.class_id = class.id`）。
