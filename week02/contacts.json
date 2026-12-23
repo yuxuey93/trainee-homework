@@ -1,0 +1,12 @@
+[
+  {"name": "张三", "department": "技术部"},
+  {"name": "李四", "department": "技术部"},
+  {"name": "王五", "department": "产品部"},
+  {"name": "赵六", "department": "市场部"},
+  {"name": "钱七", "department": "技术部"},
+  {"name": "孙八", "department": "产品部"},
+  {"name": "周九", "department": "财务部"},
+  {"name": "吴十", "department": "市场部"},
+  {"name": "郑十一", "department": "技术支持部"},
+  {"name": "王五", "department": "市场部"}
+]
