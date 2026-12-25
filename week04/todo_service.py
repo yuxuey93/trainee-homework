@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length)
         try:
             data = json.loads(body)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, UnicodeDecodeError):
             self.send_json(400, {"error": "invalid json"})
             return
         if not isinstance(data, dict) or not data.get("title"):
