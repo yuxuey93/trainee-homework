@@ -67,8 +67,10 @@ curl -X POST http://localhost:8000/todos -H "Content-Type: application/json" -d 
 按关键词搜（搜「作业」）：
 
 ```bash
-curl "http://localhost:8000/todos?q=作业"
+curl -G --data-urlencode "q=作业" http://localhost:8000/todos
 ```
+
+`-G` 表示把 `--data-urlencode` 里的内容当成查询参数拼到网址后面，并自动做 URL 编码。直接写 `curl "http://localhost:8000/todos?q=作业"` 在 Windows 终端里中文会按 GBK 发出去，服务端解不出来，会返回 `[]`。
 
 返回：
 
