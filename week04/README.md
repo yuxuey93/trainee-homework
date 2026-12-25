@@ -98,8 +98,6 @@ curl -i -X POST http://localhost:8000/todos -d '{}'    # 400 {"error": "title is
 4. `Add q keyword filter to GET /todos` —— 加 `?q=` 关键词过滤。
 5. `Return 400 for bad requests and 404 for unknown paths` —— 加 400 / 404 这些出错的分支。
 6. `Return 400 when the request body is not valid UTF-8` —— 请求体不是合法 UTF-8 时也回 400，而不是让服务报错断开。
-7. `Fill in week04 README` —— 填上这份说明。
-8. `Use urlencoded q example in README` —— 把 `?q=` 的 curl 示例改成 `-G --data-urlencode`，Windows 终端里直接写中文会按 GBK 发出去、搜不到。
 
 ### 遇到的问题
 
