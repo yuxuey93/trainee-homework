@@ -44,31 +44,42 @@ def search_todos(keyword):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def send_json(self, code, data):
+        text = json.dumps(data, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(text)))
+        self.end_headers()
+        self.wfile.write(text)
+
     def do_GET(self):
+        if urlparse(self.path).path != "/todos":
+            self.send_json(404, {"error": "not found"})
+            return
         params = parse_qs(urlparse(self.path).query)
         q = params.get("q", [""])[0]
         if q:
             todos = search_todos(q)
         else:
             todos = read_todos()
-        text = json.dumps(todos, ensure_ascii=False).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(text)))
-        self.end_headers()
-        self.wfile.write(text)
+        self.send_json(200, todos)
 
     def do_POST(self):
+        if urlparse(self.path).path != "/todos":
+            self.send_json(404, {"error": "not found"})
+            return
         length = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(length)
-        data = json.loads(body)
+        try:
+            data = json.loads(body)
+        except json.JSONDecodeError:
+            self.send_json(400, {"error": "invalid json"})
+            return
+        if not isinstance(data, dict) or not data.get("title"):
+            self.send_json(400, {"error": "title is required"})
+            return
         todo = add_todo(data["title"])
-        text = json.dumps(todo, ensure_ascii=False).encode()
-        self.send_response(201)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(text)))
-        self.end_headers()
-        self.wfile.write(text)
+        self.send_json(201, todo)
 
 
 start_db()
