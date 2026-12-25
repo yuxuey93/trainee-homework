@@ -60,6 +60,9 @@ class Handler(BaseHTTPRequestHandler):
         q = params.get("q", [""])[0]
         if q:
             todos = search_todos(q)
+            if not todos:
+                self.send_json(404, {"error": "not found"})
+                return
         else:
             todos = read_todos()
         self.send_json(200, todos)
