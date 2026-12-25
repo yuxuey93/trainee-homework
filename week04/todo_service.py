@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
 
 PORT = 8000
 DB_FILE = "todos.db"
@@ -32,9 +33,25 @@ def add_todo(title):
     return {"id": new_id, "title": title, "done": False}
 
 
+def search_todos(keyword):
+    conn = sqlite3.connect(DB_FILE)
+    rows = conn.execute("SELECT id, title, done FROM todos WHERE title LIKE ?", ("%" + keyword + "%",)).fetchall()
+    conn.close()
+    result = []
+    for row in rows:
+        result.append({"id": row[0], "title": row[1], "done": bool(row[2])})
+    return result
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        text = json.dumps(read_todos(), ensure_ascii=False).encode()
+        params = parse_qs(urlparse(self.path).query)
+        q = params.get("q", [""])[0]
+        if q:
+            todos = search_todos(q)
+        else:
+            todos = read_todos()
+        text = json.dumps(todos, ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(text)))
