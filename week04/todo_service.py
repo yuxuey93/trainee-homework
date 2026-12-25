@@ -23,12 +23,35 @@ def read_todos():
     return result
 
 
+def add_todo(title):
+    conn = sqlite3.connect(DB_FILE)
+    cur = conn.execute("INSERT INTO todos (title) VALUES (?)", (title,))
+    new_id = cur.lastrowid
+    conn.commit()
+    conn.close()
+    return {"id": new_id, "title": title, "done": False}
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        text = json.dumps(read_todos(), ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(text)))
         self.end_headers()
-        self.wfile.write(json.dumps(read_todos()).encode())
+        self.wfile.write(text)
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(length)
+        data = json.loads(body)
+        todo = add_todo(data["title"])
+        text = json.dumps(todo, ensure_ascii=False).encode()
+        self.send_response(201)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(text)))
+        self.end_headers()
+        self.wfile.write(text)
 
 
 start_db()
