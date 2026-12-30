@@ -1,6 +1,6 @@
 import json
 import sqlite3
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 PORT = 8000
@@ -94,6 +94,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 start_db()
-server = HTTPServer(("0.0.0.0", PORT), Handler)
+server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
 print("服务已启动：http://localhost:8000")
 server.serve_forever()
