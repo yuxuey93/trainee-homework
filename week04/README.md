@@ -38,6 +38,10 @@ python3 todo_service.py
 
 起来以后在浏览器里打开 <http://localhost:8000/todos> 也能看，就是直接返回那段 JSON。
 
+### 网页界面
+
+服务起来以后，在浏览器里打开 <http://localhost:8000/>，就是这个服务的网页版：输入一条待办点「添加」、在搜索框里输关键词点「搜索」，列表会跟着变。页面是 `index.html`，它用 `fetch` 调的就是上面那两个接口（`GET /todos`、`POST /todos`）。
+
 ### curl 调用示例
 
 下面这些都在**另一个**终端里跑（服务那个窗口别关）。

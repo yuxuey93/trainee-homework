@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>待办清单</title>
+<style>
+  body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>待办清单</h1>
+<input id="title" placeholder="写一条待办">
+<button id="add">添加</button>
+<input id="q" placeholder="搜索关键词">
+<button id="search">搜索</button>
+<ul id="list"></ul>
+
+<script>
+const list = document.getElementById("list");
+
+function show(todos) {
+  list.innerHTML = "";
+  for (const t of todos) {
+    const li = document.createElement("li");
+    li.textContent = t.done ? "✔ " + t.title : t.title;
+    list.appendChild(li);
+  }
+}
+
+async function load(q) {
+  const url = q ? "/todos?q=" + encodeURIComponent(q) : "/todos";
+  const res = await fetch(url);
+  if (res.status === 404) { show([]); return; }
+  show(await res.json());
+}
+
+document.getElementById("add").onclick = async () => {
+  const input = document.getElementById("title");
+  if (!input.value) return;
+  await fetch("/todos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: input.value })
+  });
+  input.value = "";
+  load("");
+};
+
+document.getElementById("search").onclick = () => {
+  load(document.getElementById("q").value);
+};
+
+load("");
+</script>
+</body>
+</html>

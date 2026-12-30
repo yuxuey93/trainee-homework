@@ -53,6 +53,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(text)
 
     def do_GET(self):
+        if urlparse(self.path).path in ("/", "/index.html"):
+            html = open("index.html", "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(html)))
+            self.end_headers()
+            self.wfile.write(html)
+            return
         if urlparse(self.path).path != "/todos":
             self.send_json(404, {"error": "not found"})
             return
